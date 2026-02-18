@@ -1,0 +1,31 @@
+N = 8   # Size of board (You can change N)
+move_x = [2, 1, -1, -2, -2, -1, 1, 2]
+move_y = [1, 2, 2, 1, -1, -2, -2, -1]
+def is_safe(x, y, board):
+    return 0 <= x < N and 0 <= y < N and board[x][y] == -1
+def solve_knight_tour():
+    board = [[-1 for _ in range(N)] for _ in range(N)]
+    board[0][0] = 0
+    step = 1
+    if not solve_tour_util(0, 0, step, board):
+        print("No solution exists!")
+    else:
+        print_solution(board)
+def solve_tour_util(x, y, step, board):
+    if step == N * N:
+        return True
+    for i in range(8):
+        next_x = x + move_x[i]
+        next_y = y + move_y[i]
+        if is_safe(next_x, next_y, board):
+            board[next_x][next_y] = step
+            if solve_tour_util(next_x, next_y, step + 1, board):
+                return True
+            board[next_x][next_y] = -1
+    return False
+def print_solution(board):
+    for row in board:
+        for val in row:
+            print(f"{val:2}", end=" ")
+        print()
+solve_knight_tour()
